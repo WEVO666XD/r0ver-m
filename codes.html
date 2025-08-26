@@ -1,0 +1,1089 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Códigos - Repositorio de Programación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1C1C1C;
+            color: #FFFFFF;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="1" cy="1" r="0.1" fill="%23e62429" opacity="0.15"/></svg>');
+            background-size: 20px 20px;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: auto;
+            z-index: 1;
+            padding: 40px 30px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid #e62429;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: bold;
+            color: #e62429;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(230, 36, 41, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #a0a0a0;
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        /* Search Container */
+        .search-container {
+            margin-bottom: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(237, 29, 36, 0.5);
+            text-align: center;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            background-color: #000000;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #e62429;
+            box-shadow: 0 0 10px rgba(230, 36, 41, 0.3);
+        }
+
+        .add-code-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            background-color: #e62429;
+            color: #FFFFFF;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .add-code-btn:hover {
+            background-color: #B71C1C;
+            transform: scale(1.05);
+        }
+
+        /* Code Grid */
+        .code-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .code-card {
+            background-color: #1C1C1C;
+            border-radius: 8px;
+            padding: 25px;
+            border-left: 4px solid #e62429;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease-out;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        .code-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .code-title {
+            font-size: 1.5rem;
+            color: #e62429;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .code-description {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #e6e6e6;
+            font-size: 1.05rem;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        .code-function {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        .code-function h4 {
+            color: #e62429;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .code-function p {
+            color: #e6e6e6;
+            line-height: 1.6;
+        }
+
+        .code-image {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .code-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid #333;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-image p {
+            margin-top: 10px;
+            color: #a0a0a0;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .code-block {
+            background-color: #000000;
+            color: #FFFFFF;
+            padding: 20px;
+            border-radius: 4px;
+            border: 1px solid #444;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            position: relative;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #333;
+            color: #FFFFFF;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #444;
+        }
+
+        .code-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn {
+            background-color: #4CAF50;
+            color: #FFFFFF;
+        }
+
+        .edit-btn:hover {
+            background-color: #3e8e41;
+            transform: scale(1.05);
+        }
+
+        .delete-btn {
+            background-color: #e62429;
+            color: #FFFFFF;
+        }
+
+        .delete-btn:hover {
+            background-color: #B71C1C;
+            transform: scale(1.05);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #1C1C1C;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            border: 2px solid #e62429;
+        }
+
+        .modal h2 {
+            font-size: 28px;
+            color: #e62429;
+            margin-bottom: 20px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .modal p {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #a0a0a0;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #e62429;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            background-color: #000000;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e62429;
+            box-shadow: 0 0 10px rgba(230, 36, 41, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* File Upload Styles */
+        .file-upload-container {
+            position: relative;
+            border: 2px dashed #444;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .file-upload-container:hover {
+            border-color: #e62429;
+            background-color: rgba(230, 36, 41, 0.1);
+        }
+
+        .file-upload-container.dragover {
+            border-color: #e62429;
+            background-color: rgba(230, 36, 41, 0.2);
+        }
+
+        .file-upload-input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-text {
+            color: #a0a0a0;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-icon {
+            font-size: 48px;
+            color: #e62429;
+            margin-bottom: 10px;
+        }
+
+        .image-preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            border: 2px solid #333;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .remove-image-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #e62429;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .remove-image-btn:hover {
+            background-color: #B71C1C;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: #e62429;
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: #B71C1C;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: #333;
+            color: #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background-color: #444;
+            transform: scale(1.05);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(237, 29, 36, 0.5);
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            color: #e62429;
+            margin-bottom: 15px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            color: #a0a0a0;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .code-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 36px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .code-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .code-actions {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .code-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💻 Códigos</h1>
+            <p>Repositorio de código con explicaciones y funciones</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="🔍 Buscar códigos por título o función..." id="searchInput">
+            <button class="add-code-btn" onclick="checkPassword()">➕ Agregar Nuevo Código</button>
+        </div>
+
+        <div class="code-grid" id="codeGrid">
+            <!-- Los códigos se mostrarán aquí -->
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <h3>🚀 ¡Comienza tu colección de códigos!</h3>
+            <p>Agrega tu primer código para empezar a construir tu repositorio personal</p>
+        </div>
+    </div>
+
+    <!-- Modal para contraseña -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <h2>🔐 Acceso Restringido</h2>
+            <p>Ingresa la contraseña para continuar</p>
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label for="passwordInput">Contraseña:</label>
+                    <input type="password" id="passwordInput" placeholder="Ingresa la contraseña..." required>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closePasswordModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Verificar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para agregar/editar código -->
+    <div class="modal" id="codeModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Agregar Nuevo Código</h2>
+            <form id="codeForm" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="codeTitle">Título del Código:</label>
+                    <input type="text" id="codeTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="codeDescription">Descripción:</label>
+                    <textarea id="codeDescription" placeholder="Describe qué hace este código..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="codeFunction">Función principal:</label>
+                    <textarea id="codeFunction" placeholder="Explica la función principal de este código..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="codeSnippet">Código:</label>
+                    <textarea id="codeSnippet" placeholder="Pega aquí tu código..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Imagen (opcional):</label>
+                    <div class="file-upload-container" id="fileUploadContainer">
+                        <input type="file" class="file-upload-input" id="imageUpload" accept="image/*">
+                        <div class="file-upload-content">
+                            <div class="file-upload-icon">📁</div>
+                            <div class="file-upload-text">
+                                Arrastra una imagen aquí o haz clic para seleccionar
+                            </div>
+                            <small style="color: #666;">Formatos soportados: JPG, PNG, GIF, WebP</small>
+                        </div>
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImg" alt="Vista previa">
+                        <br>
+                        <button type="button" class="remove-image-btn" onclick="removeImage()">🗑️ Eliminar imagen</button>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Código</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="code-grid" id="contenedor-codigos"></div>
+
+    <script>
+// Variables globales
+let codes = [];
+let editingIndex = -1;
+let pendingAction = null;
+
+// Escapar HTML
+function escapeHtml(unsafe) {
+    return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+// Cargar códigos desde la base de datos
+function cargarCodigos() {
+    fetch("obtener_codigos.php")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error en la respuesta del servidor');
+            }
+            return response.json();
+        })
+        .then(codigos => {
+            codes = codigos; // Actualizar la variable global
+            renderCodes();
+        })
+        .catch(error => {
+            console.error('Error al cargar códigos:', error);
+            alert('❌ Error al cargar los códigos');
+        });
+}
+
+// Renderizar códigos
+function renderCodes(filteredCodes = null) {
+    const codeGrid = document.getElementById('codeGrid');
+    const emptyState = document.getElementById('emptyState');
+    const codesToShow = filteredCodes || codes;
+
+    if (codesToShow.length === 0) {
+        codeGrid.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+    }
+
+    codeGrid.style.display = 'grid';
+    emptyState.style.display = 'none';
+    codeGrid.innerHTML = '';
+
+    codesToShow.forEach((code, index) => {
+        const codeCard = document.createElement('div');
+        codeCard.className = 'code-card';
+        
+        let imageHtml = '';
+        if (code.imagen_circuito) {
+            imageHtml = `
+                <div class="code-image">
+                    <img src="data:image/png;base64,${code.imagen_circuito}" alt="Imagen del código">
+                    <p>Imagen del circuito/proyecto</p>
+                </div>
+            `;
+        }
+
+        codeCard.innerHTML = `
+            <div class="code-header">
+                <h3 class="code-title">${escapeHtml(code.titulo)}</h3>
+                <div class="code-actions">
+                    <button class="edit-btn" onclick="checkPasswordForEdit(${index})">✏️ Editar</button>
+                    <button class="delete-btn" onclick="checkPasswordForDelete(${index})">🗑️ Eliminar</button>
+                </div>
+            </div>
+            <div class="code-description">
+                ${escapeHtml(code.descripcion)}
+            </div>
+            <div class="code-function">
+                <h4>Función Principal:</h4>
+                <p>${escapeHtml(code.funcion)}</p>
+            </div>
+            ${imageHtml}
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(${index})">📋 Copiar</button>
+                <pre><code>${escapeHtml(code.codigo)}</code></pre>
+            </div>
+           <small>ID: ${code.id}</small>
+
+        `;
+        
+        codeGrid.appendChild(codeCard);
+    });
+}
+
+// Verificar contraseña para editar
+function checkPasswordForEdit(index) {
+    pendingAction = { type: 'edit', index: index };
+    document.getElementById('passwordModal').style.display = 'block';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordInput').focus();
+}
+
+// Verificar contraseña para eliminar
+function checkPasswordForDelete(index) {
+    pendingAction = { type: 'delete', index: index };
+    document.getElementById('passwordModal').style.display = 'block';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordInput').focus();
+}
+
+// Verificar contraseña para agregar
+function checkPassword() {
+    pendingAction = { type: 'add' };
+    document.getElementById('passwordModal').style.display = 'block';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordInput').focus();
+}
+
+// Cerrar modal de contraseña
+function closePasswordModal() {
+    document.getElementById('passwordModal').style.display = 'none';
+    pendingAction = null;
+}
+
+// Manejar formulario de contraseña
+document.getElementById('passwordForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const password = document.getElementById('passwordInput').value;
+    
+    if (password === 'admin123') {
+        document.getElementById('passwordModal').style.display = 'none';
+        
+        setTimeout(() => {
+            if (pendingAction) {
+                switch(pendingAction.type) {
+                    case 'add':
+                        openModal();
+                        break;
+                    case 'edit':
+                        editCode(pendingAction.index);
+                        break;
+                    case 'delete':
+                        confirmDelete(pendingAction.index);
+                        break;
+                }
+                pendingAction = null;
+            }
+        }, 100);
+    } else {
+        alert('❌ Contraseña incorrecta. Inténtalo de nuevo.');
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('passwordInput').focus();
+    }
+});
+
+// Abrir modal
+function openModal() {
+    document.getElementById('modalTitle').textContent = 'Agregar Nuevo Código';
+    document.getElementById('codeForm').reset();
+    editingIndex = -1;
+    hideImagePreview();
+    document.getElementById('codeModal').style.display = 'block';
+    
+    setTimeout(() => {
+        document.getElementById('codeTitle').focus();
+    }, 200);
+}
+
+// Cerrar modal
+function closeModal() {
+    document.getElementById('codeModal').style.display = 'none';
+    hideImagePreview();
+}
+
+// Manejar envío del formulario - CORREGIDO para usar FormData
+document.getElementById('codeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData();
+    formData.append('codeTitle', document.getElementById('codeTitle').value);
+    formData.append('codeDescription', document.getElementById('codeDescription').value);
+    formData.append('codeFunction', document.getElementById('codeFunction').value);
+    formData.append('codeSnippet', document.getElementById('codeSnippet').value);
+    
+    // Agregar imagen si existe
+    const imageUpload = document.getElementById('imageUpload');
+    if (imageUpload.files && imageUpload.files[0]) {
+        formData.append('imageUpload', imageUpload.files[0]);
+    }
+
+    // Mostrar loading
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = '⏳ Guardando...';
+    submitBtn.disabled = true;
+
+    fetch("guardar_codigo.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert(data.message || '✅ Código guardado exitosamente!');
+            closeModal();
+            cargarCodigos(); // Recargar códigos desde la base de datos
+        } else {
+            alert(data.error || '❌ Error al guardar el código');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('❌ Error de conexión al guardar el código');
+    })
+    .finally(() => {
+        // Restaurar botón
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    });
+});
+
+// Editar código - PENDIENTE: Necesita crear editar_codigo.php
+function editCode(index) {
+    const code = codes[index];
+    
+    document.getElementById('codeTitle').value = code.titulo;
+    document.getElementById('codeDescription').value = code.descripcion;
+    document.getElementById('codeFunction').value = code.funcion;
+    document.getElementById('codeSnippet').value = code.codigo;
+    
+    // Mostrar imagen si existe
+    if (code.imagen_circuito) {
+        showImagePreview(`data:image/png;base64,${code.imagen_circuito}`);
+    } else {
+        hideImagePreview();
+    }
+    
+    document.getElementById('modalTitle').textContent = 'Editar Código';
+    document.getElementById('codeModal').style.display = 'block';
+    editingIndex = index;
+    
+    setTimeout(() => {
+        document.getElementById('codeTitle').focus();
+    }, 200);
+}
+
+// Eliminar código - PENDIENTE: Necesita crear eliminar_codigo.php
+function deleteCode(index) {
+    const code = codes[index];
+    
+    if (confirm(`¿Estás seguro de que quieres eliminar "${code.titulo}"?`)) {
+        fetch("eliminar_codigo.php", {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ id: code.id })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('🗑️ Código eliminado exitosamente!');
+                cargarCodigos();
+            } else {
+                alert(data.error || '❌ Error al eliminar el código');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('❌ Error de conexión al eliminar el código');
+        });
+    }
+}
+
+// Función para mostrar confirmación de eliminación
+function confirmDelete(index) {
+    deleteCode(index);
+}
+
+// Copiar código
+function copyCode(index) {
+    const code = codes[index];
+    navigator.clipboard.writeText(code.codigo).then(() => {
+        alert('📋 ¡Código copiado al portapapeles!');
+    }).catch(err => {
+        console.error('Error al copiar:', err);
+        // Fallback para navegadores que no soportan clipboard API
+        const textarea = document.createElement('textarea');
+        textarea.value = code.codigo;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert('📋 ¡Código copiado al portapapeles!');
+    });
+}
+
+// Búsqueda
+document.getElementById('searchInput').addEventListener('input', function(e) {
+    const query = e.target.value.toLowerCase();
+    if (query === '') {
+        renderCodes();
+    } else {
+        const filtered = codes.filter(code => 
+            code.titulo.toLowerCase().includes(query) ||
+            code.descripcion.toLowerCase().includes(query) ||
+            code.funcion.toLowerCase().includes(query)
+        );
+        renderCodes(filtered);
+    }
+});
+
+// Manejo de carga de imágenes
+function setupImageUpload() {
+    const fileInput = document.getElementById('imageUpload');
+    const fileContainer = document.getElementById('fileUploadContainer');
+
+    // Evento de carga de archivo
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleImageFile(file);
+        }
+    });
+
+    // Eventos de drag and drop
+    fileContainer.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        fileContainer.classList.add('dragover');
+    });
+
+    fileContainer.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        fileContainer.classList.remove('dragover');
+    });
+
+    fileContainer.addEventListener('drop', function(e) {
+        e.preventDefault();
+        fileContainer.classList.remove('dragover');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            const file = files[0];
+            if (file.type.startsWith('image/')) {
+                handleImageFile(file);
+            } else {
+                alert('⚠️ Por favor selecciona un archivo de imagen válido.');
+            }
+        }
+    });
+}
+
+// Manejar archivo de imagen
+function handleImageFile(file) {
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    if (!validTypes.includes(file.type)) {
+        alert('⚠️ Formato de imagen no soportado. Use JPG, PNG, GIF o WebP.');
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert('⚠️ La imagen es demasiado grande. Tamaño máximo: 5MB.');
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        showImagePreview(e.target.result);
+    };
+    reader.readAsDataURL(file);
+}
+
+// Mostrar vista previa de imagen
+function showImagePreview(imageSrc) {
+    const previewContainer = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    
+    previewImg.src = imageSrc;
+    previewContainer.style.display = 'block';
+}
+
+// Ocultar vista previa de imagen
+function hideImagePreview() {
+    const previewContainer = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    const fileInput = document.getElementById('imageUpload');
+    
+    previewImg.src = '';
+    previewContainer.style.display = 'none';
+    fileInput.value = '';
+}
+
+// Eliminar imagen
+function removeImage() {
+    hideImagePreview();
+}
+
+// Cerrar modal al hacer clic fuera
+window.onclick = function(event) {
+    const modal = document.getElementById('codeModal');
+    const passwordModal = document.getElementById('passwordModal');
+    
+    if (event.target == modal) {
+        closeModal();
+    }
+    
+    if (event.target == passwordModal) {
+        closePasswordModal();
+    }
+}
+
+// Manejo de teclas para cerrar modales
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeModal();
+        closePasswordModal();
+    }
+});
+
+// Función de compatibilidad (ya no necesaria pero se mantiene)
+function loadCodes() {
+    cargarCodigos();
+}
+
+// Función de compatibilidad para saveCodes (ya no necesaria)
+function saveCodes() {
+    // No hace nada, los datos se guardan en la base de datos
+}
+
+// Inicializar la aplicación
+document.addEventListener('DOMContentLoaded', function() {
+    setupImageUpload();
+    cargarCodigos();
+});
+    </script>
+</body>
+</html

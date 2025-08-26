@@ -1,0 +1,436 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planificador de Proyecto - Spider Style</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #1C1C1C;
+      color: #FFFFFF;
+      padding: 40px;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/white-diamond.png');
+      opacity: 0.03;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      max-width: 960px;
+      margin: auto;
+      background-color: #000000;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(237, 29, 36, 0.5);
+      padding: 40px;
+      z-index: 1;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: #ED1D24;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background-color: #1C1C1C;
+      padding: 25px 30px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 700;
+      color: #ED1D24;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 4px;
+      border: 1px solid #444;
+      background-color: #000000;
+      color: #FFFFFF;
+      font-size: 1rem;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      background-color: #ED1D24;
+      color: #FFFFFF;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #B71C1C;
+      transform: scale(1.05);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .button-group button {
+      flex: 1;
+    }
+
+    .json-button {
+      background-color: #4CAF50;
+    }
+
+    .json-button:hover {
+      background-color: #3e8e41;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #1C1C1C;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table th, table td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #444;
+    }
+
+    table th {
+      background-color: #ED1D24;
+      color: #FFFFFF;
+      font-weight: bold;
+    }
+
+    table td {
+      color: #FFFFFF;
+    }
+
+    .borrar {
+      background-color: #ED1D24;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .borrar:hover {
+      background-color: #B71C1C;
+      transform: scale(1.05);
+    }
+
+    @keyframes aparecer {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .fila-animada {
+      animation: aparecer 0.3s ease-out;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    #loginScreen {
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    #loginScreen input {
+      max-width: 300px;
+      margin: 10px auto;
+    }
+  </style>
+</head>
+<body>
+  
+  <div id="loginScreen">
+    <h2>🔐 Ingresar Contraseña</h2>
+    <input type="password" id="passwordInput" placeholder="Contraseña">
+    <button onclick="checkPassword()">Entrar</button>
+    <p id="loginError" style="color:red; display:none;">Contraseña incorrecta</p>
+  </div>
+
+  <div class="container" id="mainContent" style="display:none;">
+    <h1>Planificador de Proyecto</h1>
+    <form id="projectForm">
+      <label for="stage">Etapa:</label>
+      <select id="stage" name="stage" required>
+        <option value="">Selecciona una etapa</option>
+        <option value="Sensor">Sensor</option>
+        <option value="Programación">Programación</option>
+        <option value="IOT">IoT</option>
+        <option value="Bases de Datos">Bases de Datos</option>
+        <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+        <option value="Digital Twin">Digital Twin</option>
+      </select>
+
+      <label for="activity">Actividad:</label>
+      <input type="text" id="activity" name="activity" placeholder="Descripción de la actividad" required>
+
+      <label for="startDate">Fecha de Inicio:</label>
+      <input type="date" id="startDate" name="startDate" required>
+
+      <label for="endDate">Fecha de Fin:</label>
+      <input type="date" id="endDate" name="endDate" required>
+
+      <button type="submit">Agregar Actividad</button>
+      
+      <div class="button-group">
+        <button type="button" id="downloadJson" class="json-button">Descargar JSON</button>
+        <button type="button" id="loadJson" class="json-button">Cargar JSON</button>
+        <input type="file" id="fileInput" accept=".json">
+      </div>
+    </form>
+
+    <h2>Registro de Actividades</h2>
+    <table id="activitiesTable">
+      <thead>
+        <tr>
+          <th>Etapa</th>
+          <th>Actividad</th>
+          <th>Fecha de Inicio</th>
+          <th>Fecha de Fin</th>
+          <th>Eliminar</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    let systemInitialized = false;
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const errorElement = document.getElementById("loginError");
+      
+      if (input === "admin123") {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        errorElement.style.display = "none";
+        
+        if (!systemInitialized) {
+          iniciarSistema();
+          systemInitialized = true;
+        }
+      } else {
+        errorElement.style.display = "block";
+        document.getElementById("passwordInput").value = "";
+      }
+    }
+
+    // Permitir presionar Enter para hacer login
+    document.addEventListener('DOMContentLoaded', function() {
+      const passwordInput = document.getElementById("passwordInput");
+      passwordInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          checkPassword();
+        }
+      });
+    });
+
+    function iniciarSistema() {
+      const form = document.getElementById("projectForm");
+      const tableBody = document.getElementById("activitiesTable").getElementsByTagName("tbody")[0];
+      let activities = JSON.parse(localStorage.getItem("actividades")) || [];
+
+      function addRow(stage, activity, startDate, endDate, activityId = null) {
+        const row = tableBody.insertRow();
+        row.classList.add("fila-animada");
+        
+        if (activityId) {
+          row.setAttribute('data-activity-id', activityId);
+        }
+
+        row.insertCell(0).textContent = stage;
+        row.insertCell(1).textContent = activity;
+        row.insertCell(2).textContent = startDate;
+        row.insertCell(3).textContent = endDate;
+
+        const deleteCell = row.insertCell(4);
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "❌";
+        deleteBtn.classList.add("borrar");
+        deleteBtn.style.cssText = "border: none; background: transparent; cursor: pointer; font-size: 16px;";
+        
+        deleteBtn.onclick = () => {
+          const pass = prompt("Introduce la contraseña para eliminar:");
+          if (pass !== "admin123") {
+            alert("Contraseña incorrecta. No se eliminará la actividad.");
+            return;
+          }
+
+          const rowIndex = row.rowIndex - 1;
+          activities.splice(rowIndex, 1);
+          tableBody.deleteRow(rowIndex);
+          localStorage.setItem("actividades", JSON.stringify(activities));
+        };
+        
+        deleteCell.appendChild(deleteBtn);
+      }
+
+      function refreshTable() {
+        tableBody.innerHTML = "";
+        activities.forEach(item => {
+          addRow(item.stage, item.activity, item.startDate, item.endDate, item.id);
+        });
+      }
+
+      function validateDates(startDate, endDate) {
+        const start = new Date(startDate);
+        const end = new Date(endDate);
+        
+        if (start > end) {
+          return "La fecha de inicio no puede ser posterior a la fecha de fin";
+        }
+        return null;
+      }
+
+      // Cargar datos iniciales
+      refreshTable();
+
+      // Manejar envío del formulario
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const stage = document.getElementById("stage").value.trim();
+        const activity = document.getElementById("activity").value.trim();
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("endDate").value;
+
+        if (!stage || !activity || !startDate || !endDate) {
+          alert("Por favor, completa todos los campos");
+          return;
+        }
+
+        const dateError = validateDates(startDate, endDate);
+        if (dateError) {
+          alert(dateError);
+          return;
+        }
+
+        const newActivity = { stage, activity, startDate, endDate, id: Date.now() };
+        activities.push(newActivity);
+        localStorage.setItem("actividades", JSON.stringify(activities));
+        
+        addRow(stage, activity, startDate, endDate, newActivity.id);
+        form.reset();
+      });
+
+      // Descargar JSON
+      document.getElementById("downloadJson").addEventListener("click", function() {
+        if (activities.length === 0) {
+          alert("No hay actividades para descargar");
+          return;
+        }
+
+        const dataStr = JSON.stringify(activities, null, 2);
+        const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+        
+        const exportFileDefaultName = `actividades_proyecto_${new Date().toISOString().split('T')[0]}.json`;
+        
+        const linkElement = document.createElement('a');
+        linkElement.setAttribute('href', dataUri);
+        linkElement.setAttribute('download', exportFileDefaultName);
+        linkElement.click();
+      });
+
+      // Cargar JSON
+      document.getElementById("loadJson").addEventListener("click", function() {
+        document.getElementById("fileInput").click();
+      });
+
+      document.getElementById("fileInput").addEventListener("change", function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (file.type !== "application/json" && !file.name.endsWith('.json')) {
+          alert("Por favor selecciona un archivo JSON válido");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const jsonData = JSON.parse(e.target.result);
+            
+            if (!Array.isArray(jsonData)) {
+              alert("El archivo JSON debe contener un array de actividades");
+              return;
+            }
+
+            const isValidStructure = jsonData.every(item => 
+              typeof item === 'object' && 
+              item.stage && 
+              item.activity && 
+              item.startDate && 
+              item.endDate
+            );
+
+            if (!isValidStructure) {
+              alert("El archivo JSON no tiene la estructura correcta de actividades");
+              return;
+            }
+
+            const userChoice = confirm(
+              `Se encontraron ${jsonData.length} actividades. ¿Deseas reemplazar las actividades actuales?`
+            );
+
+            if (userChoice) {
+              activities = jsonData;
+              localStorage.setItem("actividades", JSON.stringify(activities));
+              refreshTable();
+              alert("Actividades cargadas correctamente");
+            }
+          } catch (error) {
+            alert("Error al leer el archivo JSON: " + error.message);
+          }
+        };
+        
+        reader.readAsText(file);
+        this.value = "";
+      });
+    }
+  </script>
+</body>
+</html

@@ -1,0 +1,1225 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitácora del Proyecto - R0VER.M</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700&family=Orbitron:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Firebase SDK -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-storage-compat.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #1C1C1C;
+      color: #FFFFFF;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="1" cy="1" r="0.1" fill="%23e62429" opacity="0.15"/></svg>');
+      background-size: 20px 20px;
+      opacity: 0.05;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      max-width: 1200px;
+      margin: auto;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid #e62429;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .logo-container:hover {
+      transform: scale(1.05) rotateY(10deg);
+    }
+
+    .header-logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #e62429;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(230, 36, 41, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: #a0a0a0;
+      margin-left: 15px;
+      font-style: italic;
+      transition: all 0.3s ease;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      position: relative;
+      padding: 5px 0;
+      text-transform: uppercase;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: inline-block;
+    }
+
+    nav ul li a::before {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #e62429;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #e62429;
+      transform: translateY(-3px) rotateX(10deg);
+    }
+
+    nav ul li a:hover::before {
+      width: 100%;
+    }
+
+    nav ul li a.active {
+      color: #e62429;
+    }
+
+    nav ul li a.active::before {
+      width: 100%;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding-top: 90px;
+      min-height: calc(100vh - 120px);
+    }
+
+    /* Page Sections */
+    .page-section {
+      display: none;
+      padding: 40px 30px;
+      background-color: rgba(0, 0, 0, 0.7);
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(237, 29, 36, 0.5);
+      margin-bottom: 30px;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-size: 36px;
+      color: #e62429;
+      margin-bottom: 30px;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(230, 36, 41, 0.5);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background-color: #e62429;
+      box-shadow: 0 0 10px rgba(230, 36, 41, 0.5);
+    }
+
+    /* Form styles */
+    form {
+      background-color: #1C1C1C;
+      padding: 25px 30px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(230, 36, 41, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 700;
+      color: #e62429;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 4px;
+      border: 1px solid #444;
+      background-color: #000000;
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .file-input-container {
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .file-input-label {
+      display: inline-block;
+      padding: 12px 20px;
+      background-color: #333;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .file-input-label:hover {
+      background-color: #444;
+    }
+
+    #fileInput {
+      position: absolute;
+      font-size: 100px;
+      right: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .file-name {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      background-color: #e62429;
+      color: #FFFFFF;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #B71C1C;
+      transform: scale(1.05);
+    }
+
+    /* Table styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #1C1C1C;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table th, table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #444;
+    }
+
+    table th {
+      background-color: #e62429;
+      color: #FFFFFF;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    table td {
+      color: #FFFFFF;
+      vertical-align: middle;
+    }
+
+    .thumbnail {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 2px solid #e62429;
+      transition: all 0.3s ease;
+    }
+
+    .thumbnail:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(230, 36, 41, 0.7);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .edit-btn, .delete-btn {
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      border-radius: 4px;
+    }
+
+    .edit-btn {
+      background-color: #4CAF50;
+    }
+
+    .edit-btn:hover {
+      background-color: #3e8e41;
+    }
+
+    .delete-btn {
+      background-color: #e62429;
+    }
+
+    .delete-btn:hover {
+      background-color: #B71C1C;
+    }
+
+    /* Bitácora entries - MEJORADO */
+    .bitacora-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .bitacora-entry {
+      background-color: #1C1C1C;
+      border-radius: 8px;
+      padding: 25px;
+      border-left: 4px solid #e62429;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      animation: slideIn 0.5s ease-out;
+      margin-bottom: 15px;
+    }
+
+    .bitacora-entry:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 15px;
+    }
+
+    .entry-title {
+      font-size: 1.5rem;
+      color: #e62429;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .entry-date {
+      font-size: 0.9rem;
+      color: #999;
+      font-weight: 500;
+    }
+
+    .entry-category {
+      display: inline-block;
+      background-color: rgba(230, 36, 41, 0.2);
+      color: #e62429;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .entry-content {
+      line-height: 1.8;
+      margin-bottom: 20px;
+      white-space: pre-line; /* Preserva saltos de línea */
+      color: #e6e6e6;
+      font-size: 1.05rem;
+      padding: 0 5px;
+    }
+
+    .entry-content p {
+      margin-bottom: 15px;
+    }
+
+    .entry-media {
+      margin-top: 20px;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #000;
+      padding: 10px;
+      border: 1px solid #333;
+    }
+
+    .entry-media img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000000;
+      padding: 20px 0;
+      text-align: center;
+      border-top: 2px solid #e62429;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    .copyright {
+      color: #777777;
+      font-size: 14px;
+    }
+
+    /* Loading animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(230, 36, 41, 0.3);
+      border-radius: 50%;
+      border-top-color: #e62429;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* No data message */
+    .no-data {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      .logo-container {
+        margin-bottom: 10px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      .main-content {
+        padding-top: 120px;
+      }
+
+      .page-section {
+        padding: 20px 15px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      table th, table td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+      }
+
+      .thumbnail {
+        width: 60px;
+        height: 60px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+    /* Mejoras para manejar texto largo y asegurar diseño responsive */
+
+    /* Para la bitácora de entradas */
+    .bitacora-entry {
+      /* Mantener las propiedades existentes */
+      background-color: #1C1C1C;
+      border-radius: 8px;
+      padding: 25px;
+      border-left: 4px solid #e62429;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      animation: slideIn 0.5s ease-out;
+      margin-bottom: 15px;
+      
+      /* Agregar estas propiedades para manejar texto largo */
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    /* Para el contenido de las entradas */
+    .entry-content {
+      line-height: 1.8;
+      margin-bottom: 20px;
+      white-space: pre-line; /* Preserva saltos de línea */
+      color: #e6e6e6;
+      font-size: 1.05rem;
+      padding: 0 5px;
+      
+      /* Agregar estas propiedades para manejar texto largo */
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Para las celdas de la tabla */
+    table th, table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #444;
+      
+      /* Agregar estas propiedades para manejar texto largo */
+      max-width: 250px; /* Limitar ancho máximo */
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+      overflow: hidden;
+    }
+
+    /* Asegurar que todas las imágenes se ajusten correctamente */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Mejoras adicionales para mayor accesibilidad y diseño responsive */
+
+    /* Mejorar el contraste de las categorías */
+    .entry-category {
+      background-color: rgba(230, 36, 41, 0.3); /* Aumentado de 0.2 a 0.3 */
+      font-weight: 700; /* Aumentado de 600 a 700 */
+    }
+
+    /* Asegurar que los enlaces sean accesibles en dispositivos táctiles */
+    .nav-link, button, .file-input-label {
+      padding: 12px 15px; /* Ligeramente más grande para área táctil */
+      min-height: 44px; /* Altura mínima para mejor accesibilidad táctil */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mejoras adicionales para responsive */
+    @media (max-width: 576px) {
+      .entry-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .entry-category {
+        margin-top: 10px;
+      }
+      
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      
+      table th, table td {
+        min-width: 120px; /* Asegura ancho mínimo en móviles */
+      }
+    }
+
+    /* Estilos para la conexión de Firebase */
+    .firebase-status {
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .firebase-status.connected {
+      background-color: rgba(76, 175, 80, 0.2);
+      color: #4CAF50;
+      border: 1px solid #4CAF50;
+    }
+
+    .firebase-status.disconnected {
+      background-color: rgba(230, 36, 41, 0.2);
+      color: #e62429;
+      border: 1px solid #e62429;
+    }
+
+    .firebase-status.connecting {
+      background-color: rgba(255, 193, 7, 0.2);
+      color: #FFC107;
+      border: 1px solid #FFC107;
+    }
+
+    /* Loader */
+    .loader-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(230, 36, 41, 0.3);
+      border-radius: 50%;
+      border-top-color: #e62429;
+      animation: spin 1s linear infinite;
+    }
+
+    .loader-text {
+      color: white;
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .loader-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader de carga -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-container">
+      <div class="loader"></div>
+      <div class="loader-text">Conectando a la base de datos...</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-container">
+      <div class="logo-container">
+        <div class="header-logo">R0VER.M</div>
+        <div class="tagline">Bitácora del Proyecto</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#" class="nav-link active" data-page="bitacora">Bitácora</a></li>
+          <li><a href="#" class="nav-link" data-page="datos">Datos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="container">
+      <!-- Bitácora Section -->
+      <section id="bitacora" class="page-section active">
+        <h2 class="section-title">Bitácora de Proyecto</h2>
+        <div id="firebaseStatus" class="firebase-status connecting">Conectando a la base de datos...</div>
+        <div class="bitacora-entries" id="bitacoraEntries">
+          <!-- Entries will be dynamically loaded here -->
+          <div class="no-data" id="noBitacoraData">
+            No hay entradas en la bitácora. Agrega datos en la sección "Datos".
+          </div>
+        </div>
+      </section>
+
+      <!-- Datos Section -->
+      <section id="datos" class="page-section">
+        <h2 class="section-title">Gestión de Datos</h2>
+        
+        <form id="dataForm">
+          <div class="form-group">
+            <label for="title">Título:</label>
+            <input type="text" id="title" name="title" required placeholder="Título de la entrada">
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Descripción:</label>
+            <textarea id="description" name="description" placeholder="Describe la actividad o información"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="category">Categoría:</label>
+            <select id="category" name="category">
+              <option value="">Selecciona una categoría</option>
+              <option value="Sensor">Sensor</option>
+              <option value="Programación">Programación</option>
+              <option value="IOT">IoT</option>
+              <option value="Bases de Datos">Bases de Datos</option>
+              <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+              <option value="Digital Twin">Digital Twin</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Imagen/Documento:</label>
+            <div class="file-input-container">
+              <label for="fileInput" class="file-input-label">Seleccionar archivo</label>
+              <input type="file" id="fileInput" name="fileInput" accept="image/*">
+              <div class="file-name" id="fileName">Ningún archivo seleccionado</div>
+            </div>
+          </div>
+          
+          <input type="hidden" id="entryId" name="entryId">
+          <input type="hidden" id="editMode" name="editMode" value="false">
+          
+          <button type="submit" id="submitBtn">Agregar Entrada</button>
+        </form>
+        
+        <h3 class="section-title">Registros de Datos</h3>
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Categoría</th>
+              <th>Fecha</th>
+              <th>Datos/Imagen</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Data will be dynamically loaded here -->
+          </tbody>
+        </table>
+        <div class="no-data" id="noTableData">
+          No hay datos registrados.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="copyright">
+        © 2025 R0VER.M Sistema de Bitácora de Proyecto
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Inicializar Firebase
+      const firebaseConfig = {
+        apiKey: "AIzaSyB9TqjFVXpKjzjsv5B0UH8YGoPLr7Y0yBc",
+        authDomain: "rover-m-bitacora.firebaseapp.com",
+        projectId: "rover-m-bitacora",
+        storageBucket: "rover-m-bitacora.appspot.com",
+        messagingSenderId: "347619838544",
+        appId: "1:347619838544:web:e0f7a5b5c9d7d4f0d7b5c9"
+      };
+
+      // Inicializar Firebase
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+      const entriesCollection = db.collection('bitacoraEntries');
+      const firebaseStatus = document.getElementById('firebaseStatus');
+      const loaderOverlay = document.getElementById('loaderOverlay');
+
+      // Variables para la gestión de datos
+      let entries = [];
+      
+      // Navigation
+      const navLinks = document.querySelectorAll('.nav-link');
+      const pageSections = document.querySelectorAll('.page-section');
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Update active link
+          navLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Show selected page
+          const pageId = this.getAttribute('data-page');
+          pageSections.forEach(section => {
+            section.classList.remove('active');
+            if (section.id === pageId) {
+              section.classList.add('active');
+            }
+          });
+        });
+      });
+      
+      // File Input
+      const fileInput = document.getElementById('fileInput');
+      const fileName = document.getElementById('fileName');
+      
+      fileInput.addEventListener('change', function() {
+        if (this.files.length > 0) {
+          fileName.textContent = this.files[0].name;
+        } else {
+          fileName.textContent = 'Ningún archivo seleccionado';
+        }
+      });
+      
+      // Data Management
+      const dataForm = document.getElementById('dataForm');
+      const dataTable = document.getElementById('dataTable').getElementsByTagName('tbody')[0];
+      const bitacoraEntries = document.getElementById('bitacoraEntries');
+      const noTableData = document.getElementById('noTableData');
+      const noBitacoraData = document.getElementById('noBitacoraData');
+      
+      // Format date function
+      function formatDate(dateString) {
+        const date = new Date(dateString);
+        const day = date.getDate().toString().padStart(2, '0');
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const year = date.getFullYear();
+        const hours = date.getHours().toString().padStart(2, '0');
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        
+        return `${day}/${month}/${year} - ${hours}:${minutes}`;
+      }
+
+      // Actualizar estado de Firebase
+      function updateFirebaseStatus(status) {
+        firebaseStatus.classList.remove('connecting', 'connected', 'disconnected');
+        
+        if (status === 'connected') {
+          firebaseStatus.textContent = 'Conectado a la base de datos';
+          firebaseStatus.classList.add('connected');
+          loaderOverlay.style.display = 'none';
+        } else if (status === 'disconnected') {
+          firebaseStatus.textContent = 'Desconectado de la base de datos';
+          firebaseStatus.classList.add('disconnected');
+          loaderOverlay.style.display = 'none';
+        } else {
+          firebaseStatus.textContent = 'Conectando a la base de datos...';
+          firebaseStatus.classList.add('connecting');
+        }
+      }
+      
+      // Update UI functions
+      function updateTable() {
+        dataTable.innerHTML = '';
+        if (entries.length === 0) {
+          noTableData.style.display = 'block';
+        } else {
+          noTableData.style.display = 'none';
+          
+          entries.forEach((entry) => {
+            const row = dataTable.insertRow();
+            
+            const titleCell = row.insertCell(0);
+            titleCell.textContent = entry.title titleCell.textContent = entry.title;
+            
+            const categoryCell = row.insertCell(1);
+            categoryCell.textContent = entry.category || 'Sin categoría';
+            
+            const dateCell = row.insertCell(2);
+            dateCell.textContent = formatDate(entry.date);
+            
+            const mediaCell = row.insertCell(3);
+            if (entry.imageUrl) {
+              const img = document.createElement('img');
+              img.src = entry.imageUrl;
+              img.alt = entry.title;
+              img.className = 'thumbnail';
+              mediaCell.appendChild(img);
+            } else {
+              mediaCell.textContent = 'Sin imagen';
+            }
+            
+            const actionsCell = row.insertCell(4);
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'action-buttons';
+            
+            const editBtn = document.createElement('button');
+            editBtn.className = 'edit-btn';
+            editBtn.textContent = 'Editar';
+            editBtn.addEventListener('click', () => editEntry(entry));
+            
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.textContent = 'Eliminar';
+            deleteBtn.addEventListener('click', () => deleteEntry(entry.id));
+            
+            actionsDiv.appendChild(editBtn);
+            actionsDiv.appendChild(deleteBtn);
+            actionsCell.appendChild(actionsDiv);
+          });
+        }
+      }
+      
+      function updateBitacora() {
+        bitacoraEntries.innerHTML = '';
+        
+        if (entries.length === 0) {
+          bitacoraEntries.innerHTML = '<div class="no-data">No hay entradas en la bitácora. Agrega datos en la sección "Datos".</div>';
+        } else {
+          // Ordenar entries por fecha, del más reciente al más antiguo
+          entries.sort((a, b) => b.date - a.date);
+          
+          entries.forEach((entry) => {
+            const entryDiv = document.createElement('div');
+            entryDiv.className = 'bitacora-entry';
+            
+            const entryHeader = document.createElement('div');
+            entryHeader.className = 'entry-header';
+            
+            const titleAndCategory = document.createElement('div');
+            const entryTitle = document.createElement('div');
+            entryTitle.className = 'entry-title';
+            entryTitle.textContent = entry.title;
+            
+            const entryCategory = document.createElement('div');
+            entryCategory.className = 'entry-category';
+            entryCategory.textContent = entry.category || 'Sin categoría';
+            
+            titleAndCategory.appendChild(entryTitle);
+            titleAndCategory.appendChild(entryCategory);
+            
+            const entryDate = document.createElement('div');
+            entryDate.className = 'entry-date';
+            entryDate.textContent = formatDate(entry.date);
+            
+            entryHeader.appendChild(titleAndCategory);
+            entryHeader.appendChild(entryDate);
+            
+            const entryContent = document.createElement('div');
+            entryContent.className = 'entry-content';
+            entryContent.textContent = entry.description || 'Sin descripción';
+            
+            entryDiv.appendChild(entryHeader);
+            entryDiv.appendChild(entryContent);
+            
+            if (entry.imageUrl) {
+              const entryMedia = document.createElement('div');
+              entryMedia.className = 'entry-media';
+              
+              const img = document.createElement('img');
+              img.src = entry.imageUrl;
+              img.alt = entry.title;
+              
+              entryMedia.appendChild(img);
+              entryDiv.appendChild(entryMedia);
+            }
+            
+            bitacoraEntries.appendChild(entryDiv);
+          });
+        }
+      }
+      
+      // Data CRUD functions
+      async function loadEntries() {
+        try {
+          const snapshot = await entriesCollection.get();
+          entries = [];
+          snapshot.forEach(doc => {
+            entries.push({ id: doc.id, ...doc.data() });
+          });
+          
+          updateTable();
+          updateBitacora();
+          updateFirebaseStatus('connected');
+        } catch (error) {
+          console.error("Error loading entries:", error);
+          updateFirebaseStatus('disconnected');
+        }
+      }
+      
+      async function addEntry(entryData) {
+        try {
+          const docRef = await entriesCollection.add(entryData);
+          entries.push({ id: docRef.id, ...entryData });
+          
+          updateTable();
+          updateBitacora();
+          
+          return true;
+        } catch (error) {
+          console.error("Error adding entry:", error);
+          return false;
+        }
+      }
+      
+      async function updateEntry(id, entryData) {
+        try {
+          await entriesCollection.doc(id).update(entryData);
+          
+          const index = entries.findIndex(entry => entry.id === id);
+          if (index !== -1) {
+            entries[index] = { ...entries[index], ...entryData };
+          }
+          
+          updateTable();
+          updateBitacora();
+          
+          return true;
+        } catch (error) {
+          console.error("Error updating entry:", error);
+          return false;
+        }
+      }
+      
+      async function deleteEntry(id) {
+        if (confirm('¿Estás seguro de que deseas eliminar esta entrada?')) {
+          try {
+            // Encontrar la entrada para ver si tiene imagen
+            const entry = entries.find(e => e.id === id);
+            
+            // Si tiene imagen, eliminarla de Storage
+            if (entry && entry.imageUrl) {
+              const storageRef = storage.refFromURL(entry.imageUrl);
+              await storageRef.delete();
+            }
+            
+            // Eliminar el documento de Firestore
+            await entriesCollection.doc(id).delete();
+            
+            // Actualizar array local
+            entries = entries.filter(entry => entry.id !== id);
+            
+            updateTable();
+            updateBitacora();
+            
+            alert('Entrada eliminada correctamente');
+          } catch (error) {
+            console.error("Error deleting entry:", error);
+            alert('Error al eliminar la entrada: ' + error.message);
+          }
+        }
+      }
+      
+      // Edit function
+      function editEntry(entry) {
+        document.getElementById('entryId').value = entry.id;
+        document.getElementById('title').value = entry.title || '';
+        document.getElementById('description').value = entry.description || '';
+        document.getElementById('category').value = entry.category || '';
+        document.getElementById('editMode').value = 'true';
+        document.getElementById('fileName').textContent = entry.imageName || 'Usar imagen existente';
+        document.getElementById('submitBtn').textContent = 'Actualizar Entrada';
+        
+        // Scroll to form
+        dataForm.scrollIntoView({ behavior: 'smooth' });
+      }
+      
+      // Reset form
+      function resetForm() {
+        dataForm.reset();
+        document.getElementById('entryId').value = '';
+        document.getElementById('editMode').value = 'false';
+        document.getElementById('fileName').textContent = 'Ningún archivo seleccionado';
+        document.getElementById('submitBtn').textContent = 'Agregar Entrada';
+      }
+      
+      // Form submit handler
+      dataForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const title = document.getElementById('title').value.trim();
+        const description = document.getElementById('description').value.trim();
+        const category = document.getElementById('category').value;
+        const file = document.getElementById('fileInput').files[0];
+        const entryId = document.getElementById('entryId').value;
+        const isEditMode = document.getElementById('editMode').value === 'true';
+        
+        if (!title) {
+          alert('Por favor ingresa un título');
+          return;
+        }
+        
+        loaderOverlay.style.display = 'flex';
+        loaderOverlay.querySelector('.loader-text').textContent = isEditMode ? 'Actualizando entrada...' : 'Agregando entrada...';
+        
+        try {
+          const entryData = {
+            title: title,
+            description: description,
+            category: category,
+            date: isEditMode ? new Date().toISOString() : new Date().toISOString(), // Actualizar fecha al editar
+          };
+          
+          // Si hay un archivo nuevo, subirlo
+          if (file) {
+            const storageRef = storage.ref(`images/${new Date().getTime()}_${file.name}`);
+            await storageRef.put(file);
+            const imageUrl = await storageRef.getDownloadURL();
+            
+            entryData.imageUrl = imageUrl;
+            entryData.imageName = file.name;
+            
+            // Si estamos editando y ya había una imagen, eliminar la anterior
+            if (isEditMode) {
+              const oldEntry = entries.find(entry => entry.id === entryId);
+              if (oldEntry && oldEntry.imageUrl) {
+                try {
+                  const oldStorageRef = storage.refFromURL(oldEntry.imageUrl);
+                  await oldStorageRef.delete();
+                } catch (error) {
+                  console.error("Error deleting old image:", error);
+                }
+              }
+            }
+          }
+          
+          let success;
+          if (isEditMode) {
+            success = await updateEntry(entryId, entryData);
+          } else {
+            success = await addEntry(entryData);
+          }
+          
+          if (success) {
+            resetForm();
+            alert(isEditMode ? 'Entrada actualizada correctamente' : 'Entrada agregada correctamente');
+          } else {
+            alert('Error al ' + (isEditMode ? 'actualizar' : 'agregar') + ' la entrada');
+          }
+        } catch (error) {
+          console.error("Error submitting form:", error);
+          alert('Error: ' + error.message);
+        } finally {
+          loaderOverlay.style.display = 'none';
+        }
+      });
+      
+      // Real-time updates
+      entriesCollection.onSnapshot((snapshot) => {
+        snapshot.docChanges().forEach((change) => {
+          const entryData = { id: change.doc.id, ...change.doc.data() };
+          
+          if (change.type === 'added' && !entries.some(e => e.id === entryData.id)) {
+            entries.push(entryData);
+          }
+          else if (change.type === 'modified') {
+            const index = entries.findIndex(entry => entry.id === entryData.id);
+            if (index !== -1) {
+              entries[index] = entryData;
+            }
+          }
+          else if (change.type === 'removed') {
+            entries = entries.filter(entry => entry.id !== entryData.id);
+          }
+        });
+        
+        updateTable();
+        updateBitacora();
+      }, (error) => {
+        console.error("Error in onSnapshot:", error);
+        updateFirebaseStatus('disconnected');
+      });
+      
+      // Initial load
+      loadEntries();
+    });
+  </script>
+</body>
+</html

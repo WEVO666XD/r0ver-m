@@ -1,0 +1,600 @@
+ <!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>R0VER.M</title>
+    
+        <!-- Meta SEO -->
+        <meta name="title" content="R0VER.M">
+        <meta name="description" content="Sistema robótico avanzado para la detección y marcado de minas antipersonales - Proyecto de Técnica en Sistemas">
+        <meta name="language" content="Spanish">
+        <meta name="HandheldFriendly" content="true">
+    
+        <!-- Open Graph / Redes Sociales -->
+        <meta property="og:title" content="R0VER.M - Sistema de Detección de Minas">
+        <meta property="og:description" content="Sistema robótico avanzado para la detección y marcado de minas antipersonales - Proyecto de Técnica en Sistemas">
+        <meta property="og:image" content="https://roverm.kesug.com/logoc.png">
+        <meta property="og:url" content="https://roverm.kesug.com">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="es_ES">
+        <meta property="og:site_name" content="R0VER.M">
+    
+        <!-- Favicon -->
+        <link rel="icon" href="logo.ico" type="image/x-icon">
+    
+        <!-- Estilos -->
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    
+    
+<body>
+    <div class="custom-cursor" id="cursor"></div>
+
+    <div class="main-container">
+        <!-- Header -->
+        <header>
+            <div class="header-container">
+                <div class="logo-container">
+                    <div class="header-logo">
+                    
+                        R0VER.M
+                    </div>
+                    <div class="tagline">Marcando el peligro, Asegurando el futuro</div>
+                </div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="loadUrl('index.html')">Inicio</a></li>
+                        <li><a href="#" onclick="loadUrl('proyecto.html')">Proyecto</a></li>
+                        <li><a href="#" onclick="loadUrl('sensores.html')">Sensores</a></li>
+                        <li><a href="#" onclick="loadUrl('base-de-datos.html')">Base de Datos</a></li>
+                        <li><a href="mundo3d.html">Mundo 3D</a></li>
+                        <li><a href="#" onclick="loadUrl('digitaltwin.html')">Digital Twin</a></li>
+                        <li><a href="#" onclick="loadUrl('bitacora.html')">evidencias</a></li>
+                      <li><a href="#" onclick="loadUrl('codes.html')">codigos</a></li>
+                        <li><a href="#" onclick="loadUrl('cronograma.html')">Cronograma</a></li>
+                        <li><a href="#" onclick="loadUrl('proceso.html')">Proceso</a></li>
+                        <li><a href="#" onclick="loadUrl('prototipo.html')">Prototipo</a></li>
+                        <li><a href="#" onclick="loadUrl('dashboardd.html')">Dashboard</a></li>
+                        <li><a href="#" onclick="loadUrl('integrantes.html')">Equipo</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Home content -->
+            <div id="homePage">
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-logo-container">
+                            <div class="hero-logo">R0VER.M</div>
+                        </div>
+                        <div class="hero-tagline">Marcando el peligro, Asegurando el futuro</div>
+                        <div class="hero-description">
+                            <p>Sistema robótico autónomo de detección y marcado de minas antipersonales</p>
+                            <p>Tecnología avanzada para la seguridad militar y civil</p>
+                        </div>
+                        <a href="#introduccion" class="button">Conocer Más</a>
+                    </div>
+                    <div class="pixel-robot" onclick="explode()">🤖</div>
+                    <div class="explosion">💥</div>
+                </section>
+
+                <!-- SECCIÓN DE INTRODUCCIÓN PROFESIONAL -->
+                <section id="introduccion" class="project-intro">
+                    <div class="intro-container">
+                     <div class="intro-header">
+    <img src="logo.png" alt="Robot" style="width: 300px; height: 300px;">
+    <div class="intro-content">
+        <h2 class="intro-title">Sistema de Detección de Minas Antipersonales</h2> <br>
+        <p class="intro-subtitle">Proyecto de investigación y desarrollo</p>
+    </div>
+</div>
+
+                        <div class="intro-content">
+                            <div class="intro-text">
+                                <h3>Descripción del Sistema</h3>
+                                <p>R0VER.M es un sistema robótico diseñado para la detección, identificación y marcado de minas antipersonales en terrenos de conflicto.</p>
+
+                                <h3>Objetivos Estratégicos</h3>
+                                <ul>
+                                    <li>Implementar un sistema de detección</li>
+                                    <li>Garantizar operación autónoma en condiciones adversas</li>
+                                    <li>Crear sistema de mapeo digital en tiempo real</li>
+                                </ul>
+                                <img src="logo.png" alt="Robot" style="width: 300px; height: 300px;">
+
+                                <ul>
+                            </div>
+
+                            <div class="intro-images">
+                                <div class="image-card">
+                                    <div class="image-placeholder" style="background-image: url('detection-system.jpg'); background-size: cover; background-position: center;">
+                                        <div class="image-overlay">
+                                            <span class="image-icon">🔍</span>
+                                            <p>Sistema de Detección </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="image-card">
+                                    <div class="image-placeholder" style="background-image: url('security-system.jpg'); background-size: cover; background-position: center;">
+                                        <div class="image-overlay">
+                                            <span class="image-icon">🛡️</span>
+                                            <p>mapeo digital</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="image-card">
+                                    <div class="image-placeholder" style="background-image: url('iot-connectivity.jpg'); background-size: cover; background-position: center;">
+                                        <div class="image-overlay">
+                                            <span class="image-icon">📡</span>
+                                            <p>marcador</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                      
+
+                        <div class="tech-specs">
+                            <h3>Especificaciones Técnicas</h3>
+                            <div class="specs-grid">
+                                <div class="spec-item">
+                                    <h4>Dimensiones</h4>
+                                    <p>120cm x 80cm x 45cm</p>
+                                </div>
+                                <div class="spec-item">
+                                    <h4>Peso</h4>
+                                    <p>85 kg (operativo)</p>
+                                </div>
+                                <div class="spec-item">
+                                    <h4>Velocidad</h4>
+                                    <p>0.5 - 2.0 m/s</p>
+                                </div>
+                                <div class="spec-item">
+                                    <h4>Sensores</h4>
+                                    <p>Electromagnético, GPR, Óptico</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="intro-cta">
+                            <h3>Explora el Proyecto Completo</h3>
+                            <p>Descubre cada componente y funcionalidad del sistema R0VER.M</p>
+                            <div class="cta-buttons">
+                                <a href="#" onclick="loadUrl('proyecto.html')" class="button">Documentación Técnica</a>
+                                <a href="#" onclick="loadUrl('prototipo.html')" class="button">Ver Prototipo</a>
+                                <a href="#" onclick="loadUrl('bitacora.html')" class="button">Registro de Desarrollo</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN DE COMPONENTES TÉCNICOS -->
+                <section class="components-section">
+                    <div class="section-header">
+                        <h2>Componentes del Sistema</h2>
+                        <p>Hardware especializado para operaciones de detección de minas</p>
+                    </div>
+                    <div class="components-grid">
+                        <div class="component-card">
+                            <div class="component-icon">🔬</div>
+                            <h4>ESP32 WROOM-DA</h4>
+                            <p>Microcontrolador Wi-Fi + Bluetooth</p>
+                            <div class="component-specs">
+                                <span>CPU Dual Core</span>
+                                <span>Flash 4MB</span>
+                                <span>RAM 520KB</span>
+                                <span>GPIO 34 pines</span>
+                            </div>
+                        </div>
+                        <div class="component-card">
+                            <div class="component-icon">📡</div>
+                            <h4>Sensor HC-SR04</h4>
+                            <p>Medición ultrasónica de distancia</p>
+                            <div class="component-specs">
+                                <span>Rango 2cm-4m</span>
+                                <span>Precisión ±3mm</span>
+                                <span>Voltaje 5V DC</span>
+                                <span>Frecuencia 40kHz</span>
+                            </div>
+                        </div>
+                        <div class="component-card">
+                            <div class="component-icon">🔍</div>
+                            <h4>Detector MDS-60</h4>
+                            <p>Detector de metales profesional</p>
+                            <div class="component-specs">
+                                <span>Profundidad 60cm</span>
+                                <span>Frecuencia 6.5kHz</span>
+                                <span>Voltaje 9V DC</span>
+                                <span>Bobina 240mm</span>
+                            </div>
+                        </div>
+                        <div class="component-card">
+                            <div class="component-icon">⚙️</div>
+                            <h4>Servomotores</h4>
+                            <p>Control de movimiento preciso</p>
+                            <div class="component-specs">
+                                <span>Marcador</span>
+                                <span>Sensor giratorio</span>
+                                <span>Control PWM</span>
+                                <span>Torque alto</span>
+                            </div>
+                        </div>
+                        <div class="component-card">
+                            <div class="component-icon">🔋</div>
+                            <h4>Módulos L298N</h4>
+                            <p>Controladores de motor</p>
+                            <div class="component-specs">
+                                <span>Doble puente H</span>
+                                <span>Corriente 2A</span>
+                                <span>Control PWM</span>
+                                <span>Protección térmica</span>
+                            </div>
+                        </div>
+                        <div class="component-card">
+                            <div class="component-icon">🌐</div>
+                            <h4>Sistema GPS</h4>
+                            <p>Navegación y geolocalización</p>
+                            <div class="component-specs">
+                                <span>Precisión 3m</span>
+                                <span>Tiempo real</span>
+                                <span>Mapeo coord.</span>
+                                <span>Tracking rutas</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN DE CAPACIDADES OPERATIVAS -->
+                <section class="capabilities-section">
+                    <div class="section-header">
+                        <h2>Capacidades Operativas</h2>
+                        <p>Funciones avanzadas del sistema R0VER.M en campo</p>
+                    </div>
+                    <div class="capabilities-grid">
+                        <div class="capability-card">
+                            <div class="capability-header">
+                                <div class="capability-icon">🎯</div>
+                                <h4>Detección Inteligente</h4>
+                            </div>
+                            <p>Sistema de detección multicapa que combina sensores electromagnéticos y ultrasónicos para identificar objetos metálicos enterrados con alta precisión.</p>
+                            <div class="capability-stats">
+                                <div class="stat">
+                                    <span class="stat-value">95%</span>
+                                    <span class="stat-label">Precisión</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">60cm</span>
+                                    <span class="stat-label">Profundidad</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="capability-header">
+                                <div class="capability-icon">🤖</div>
+                                <h4>Navegación Autónoma</h4>
+                            </div>
+                            <p>Sistema de navegación inteligente con evitación de obstáculos, mapeo del terreno y planificación de rutas optimizadas para cobertura completa del área.</p>
+                            <div class="capability-stats">
+                                <div class="stat">
+                                    <span class="stat-value">360°</span>
+                                    <span class="stat-label">Escaneo</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">15cm</span>
+                                    <span class="stat-label">Precisión nav.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="capability-header">
+                                <div class="capability-icon">📍</div>
+                                <h4>Marcado Visual</h4>
+                            </div>
+                            <p>Sistema de marcado automático que señaliza ubicaciones de minas detectadas con marcadores visuales y registra coordenadas GPS precisas.</p>
+                            <div class="capability-stats">
+                                <div class="stat">
+                                    <span class="stat-value">3s</span>
+                                    <span class="stat-label">Tiempo marca</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">±1m</span>
+                                    <span class="stat-label">Precisión GPS</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="capability-header">
+                                <div class="capability-icon">📊</div>
+                                <h4>Transmisión de Datos</h4>
+                            </div>
+                            <p>Sistema de comunicación en tiempo real que envía datos de detección, coordenadas GPS y estado del sistema a base de control remota.</p>
+                            <div class="capability-stats">
+                                <div class="stat">
+                                    <span class="stat-value">5km</span>
+                                    <span class="stat-label">Rango comm.</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">Real-time</span>
+                                    <span class="stat-label">Velocidad</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN DE ALGORITMOS Y LÓGICA -->
+                <section class="algorithms-section">
+                    <div class="section-header">
+                        <h2>Algoritmos de Control</h2>
+                        <p>Lógica de operación y comportamiento del sistema</p>
+                    </div>
+                    <div class="algorithms-grid">
+                        <div class="algorithm-card">
+                            <div class="algorithm-header">
+                                <div class="algorithm-icon">🔄</div>
+                                <h4>Patrón de Escaneo</h4>
+                            </div>
+                            <div class="algorithm-flow">
+                                <div class="flow-step">
+                                    <span class="step-number">1</span>
+                                    <p>Motor sensor gira 3s derecha</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">2</span>
+                                    <p>Gira 6s izquierda (barrido)</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">3</span>
+                                    <p>Regresa 3s derecha (centro)</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">4</span>
+                                    <p>Avanza 5s y repite ciclo</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="algorithm-card">
+                            <div class="algorithm-header">
+                                <div class="algorithm-icon">⚠️</div>
+                                <h4>Evitación de Obstáculos</h4>
+                            </div>
+                            <div class="algorithm-flow">
+                                <div class="flow-step">
+                                    <span class="step-number">1</span>
+                                    <p>Detecta obstáculo a 15cm</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">2</span>
+                                    <p>Frena motor izquierdo</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">3</span>
+                                    <p>Gira a la derecha</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">4</span>
+                                    <p>Registra en base de datos</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="algorithm-card">
+                            <div class="algorithm-header">
+                                <div class="algorithm-icon">💥</div>
+                                <h4>Detección de Explosivos</h4>
+                            </div>
+                            <div class="algorithm-flow">
+                                <div class="flow-step">
+                                    <span class="step-number">1</span>
+                                    <p>Sensor pólvora detecta</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">2</span>
+                                    <p>Detiene motor sensor</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">3</span>
+                                    <p>Activa marcador 3s</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">4</span>
+                                    <p>Registra GPS y continúa</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="algorithm-card">
+                            <div class="algorithm-header">
+                                <div class="algorithm-icon">🗺️</div>
+                                <h4>Clasificación de Minas</h4>
+                            </div>
+                            <div class="algorithm-flow">
+                                <div class="flow-step">
+                                    <span class="step-number">1</span>
+                                    <p>Analiza sensores metal + pólvora</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">2</span>
+                                    <p>Metal detectado = "Metálica"</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">3</span>
+                                    <p>Solo pólvora = "Plástica"</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-number">4</span>
+                                    <p>Actualiza base de datos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN DE INTEGRACIÓN DE DATOS -->
+                <section class="data-integration">
+                    <div class="section-header">
+                        <h2>Integración de Datos</h2>
+                        <p>Sistema de recopilación y análisis de información operativa</p>
+                    </div>
+                    <div class="data-cards">
+                        <div class="data-card">
+                            <div class="data-icon">📋</div>
+                            <h4>Google Forms Integration</h4>
+                            <p>Envío automático de datos de detección a formularios de Google para análisis y reportes en tiempo real.</p>
+                            <div class="data-entries">
+                                <span class="entry-tag">Tiempo/Fecha</span>
+                                <span class="entry-tag">Coordenadas GPS</span>
+                                <span class="entry-tag">Sensor Ultrasonido</span>
+                                <span class="entry-tag">Sensor Pólvora</span>
+                                <span class="entry-tag">Sensor Metal</span>
+                                <span class="entry-tag">Tipo de Mina</span>
+                            </div>
+                        </div>
+                        <div class="data-card">
+                            <div class="data-icon">📈</div>
+                            <h4>Análisis de Datos</h4>
+                            <p>Procesamiento automático de información recopilada para generar mapas de riesgo y estadísticas operativas.</p>
+                            <div class="data-stats">
+                                <div class="data-stat">
+                                    <span class="stat-number">Real-time</span>
+                                    <span class="stat-label">Procesamiento</span>
+                                </div>
+                                <div class="data-stat">
+                                    <span class="stat-number">CSV Export</span>
+                                    <span class="stat-label">Formato</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="data-card">
+                            <div class="data-icon">🗃️</div>
+                            <h4>Almacenamiento Seguro</h4>
+                            <p>Base de datos encriptada para almacenar información sensible de operaciones de desminado.</p>
+                            <div class="data-features">
+                                <span class="feature-tag">Encriptación AES-256</span>
+                                <span class="feature-tag">Backup automático</span>
+                                <span class="feature-tag">Acceso controlado</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN DE CERTIFICACIONES Y ESTÁNDARES -->
+                <section class="certifications">
+                    <div class="section-header">
+                        <h2>Certificaciones y Estándares</h2>
+                        <p>Cumplimiento con normativas militares y de seguridad internacionales</p>
+                    </div>
+                    <div class="cert-grid">
+                        <div class="cert-item">
+                            <div class="cert-icon">🏆</div>
+                            <h4>ISO 9001:2015</h4>
+                            <p>Gestión de Calidad</p>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-icon">🔒</div>
+                            <h4>ISO 27001</h4>
+                            <p>Seguridad Información</p>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-icon">⚡</div>
+                            <h4>MIL-STD-810G</h4>
+                            <p>Resistencia Ambiental</p>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-icon">🛡️</div>
+                            <h4>STANAG 4586</h4>
+                            <p>Interoperabilidad</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Contenido de páginas individuales -->
+            <div id="pagContent" style="display: none;">
+                <div class="page-container">
+                    <iframe id="mainFrame" src="" title="Contenido principal"></iframe>
+                </div>
+            </div>
+
+            <!-- Chat Window -->
+            <div id="chatWindow" style="display: none;">
+                <div class="win95-window">
+                    <div class="win95-title-bar">
+                        <div class="win95-title">Soporte Técnico R0VER.M</div>
+                        <div class="win95-close-button" onclick="closeChat()">✖</div>
+                    </div>
+                    
+                    <div class="content">
+                        <div class="sidebar">
+                            <a href="#" class="sidebar-item active">Inicio</a>
+                            <a href="#" class="sidebar-item">Documentación</a>
+                            <a href="#" class="sidebar-item">Soporte</a>
+                            <a href="#" class="sidebar-item">Contacto</a>
+                        </div>
+                        <div class="chat-content">
+                            <div id="chatMessages"></div>
+                            <div class="chat-input">
+                                <input type="text" id="messageInput" placeholder="Consulta técnica...">
+                                <button onclick="sendMessage()">Enviar</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="status-bar">
+                        <div class="status-item">Sistema Operativo</div>
+                        <div class="status-item">v3.1.2</div>
+                        <div class="status-item">Seguro</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>R0VER.M</h3>
+                    <p>‘Marcando el peligro, Asegurando el futuro’</p>
+                    <p>Desarrollado por 2 estudiantes de media tecnica en sistemas <br>:] y :3</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#" onclick="loadUrl('index.html')">Inicio</a>
+                    <a href="#" onclick="loadUrl('proyecto.html')">Proyecto</a>
+                    <a href="#" onclick="loadUrl('bitacora.html')">Bitácora</a>
+                    <a href="#" onclick="loadUrl('prototipo.html')">Prototipo</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <p>r0vermxd@gmail.com</p>
+                    <p>Base tralalero tralala</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 R0VER.M - proyecto de tecnica </p>
+            </div>
+        </footer>
+    </div>
+
+    <button id="chatButton" onclick="openCustomerSupport()">💬</button>
+  <!-- Panel Flotante de Servicio al Cliente -->
+  <div id="customerSupportPanel" class="customer-support-panel">
+    <div class="support-header">
+        <div class="support-title">SERVICIO AL CLIENTE R0VER.M</div>
+        <div class="support-controls">
+            <button id="minimizeSupport" class="support-button" onclick="minimizeCustomerSupport()">_</button>
+            <button id="closeSupport" class="support-button" onclick="closeCustomerSupport()">×</button>
+        </div>
+    </div>
+    <div class="support-content">
+        <iframe id="supportFrame" src="" title="Servicio al Cliente"></iframe>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html
